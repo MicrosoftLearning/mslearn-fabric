@@ -57,7 +57,7 @@ You can now ingest data into the lakehouse. There are several ways to do this, b
 
 You can now create a Fabric notebook to work with your data. Notebooks provide an interactive environment where you can write and run code.
 
-1. In the lakehouse, select **Open notebook** > **New notebook**.
+1. In the lakehouse, at the top-right of the Lakehouse page, select the **Analyze data with** drop-down, select **Notebook**, and then select **New notebook**.
 
     A new notebook named **Notebook 1** is created and opened.
 

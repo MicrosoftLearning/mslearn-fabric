@@ -55,7 +55,7 @@ Now that you have a workspace, it's time to create a data lakehouse for the data
 
 Now that you have some data in the bronze layer of your lakehouse, you can use a notebook to transform the data and load it to a delta table in the silver layer.
 
-1. On the **Home** page while viewing the contents of the **bronze** folder in your data lake, in the **Open notebook** menu, select **New notebook**.
+1. While viewing the contents of the **bronze** folder in your data lake, at the top-right of the Lakehouse page, select the **Analyze data with** drop-down, select **Notebook**, and then select **New notebook**.
 
     After a few seconds, a new notebook containing a single *cell* will open. Notebooks are made up of one or more cells that can contain *code* or *markdown* (formatted text).
 
