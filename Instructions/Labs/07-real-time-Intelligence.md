@@ -117,7 +117,7 @@ The eventstream ingests the real-time stock data, but doesn't currently do anyth
 The eventstream captures real-time stock market data and loads it into a table in your KQL database. You can query this table to see the captured data.
 
 1. In the menu bar on the left, select your eventhouse database.
-1. Select the *queryset* for your database.
+1. Expand *Query* and select *Query with code* for your database.
 1. In the query pane, modify the first example query as shown here:
 
     ```kql
@@ -143,27 +143,28 @@ The eventstream captures real-time stock market data and loads it into a table i
 
 ## Create a real-time dashboard
 
-Now that you have a table that is being populated by stream of data, you can use a real-time dashboard to visualize the data.
+Now that you have a table that is being populated by a stream of data, you can use a real-time dashboard to visualize the data.
 
 1. In the query editor, select the KQL query you used to retrieve the average stock prices for the last five minutes.
-1. On the toolbar, select **Save to dashboard**. Then pin the query **in a new dashboard** with the following settings:
-    - **Dashboard name**: `Stock Dashboard`
-    - **Tile name**: `Average Prices`
+1. On the toolbar, select **Save to dashboard**. Then select **To a new dashboard** and configure the following settings:
+    - **Name**: `Stock Dashboard`
+    - **Location**: Your workspace
 1. Create the dashboard and open it. It should look like this:
 
     ![Screenshot of a new dashboard.](./Images/stock-dashboard-table.png)
 
-1. At the top-right of the dashboard, switch from **Viewing** mode to **Editing** mode.
-1. Select the **Edit** (*pencil*) icon for the **Average Prices** tile.
-1. In the **Visual formatting** pane, change the **Visual** from *Table* to *Column chart*:
+1. At the top-right of the dashboard, switch from **Viewing** mode to **Editing** mode if it isn't already selected.
+1. On the tile containing your query results, select the **Edit** icon (which looks like a pencil).
+1. On the **Edit** page, open the **Visual setup** pane.
+1. Change **Visual type** from **Table** to **Column chart**:
 
     ![Screenshot of a dashboard tile being edited.](./Images/edit-dashboard-tile.png)
 
-1. At the top of the dashboard, select **Apply changes** and view your modified dashboard:
+1. At the top of the dashboard, select **Apply** and view your modified dashboard:
 
     ![Screenshot of a dashboard with a chart tile.](./Images/stock-dashboard-chart.png)
 
-1. On the **Manage** menu, select **Refresh settings**. Select **Live refresh (recommended)** then **Settings**. Change the **Refresh rate limit** to 10 seconds then select **Apply**.
+1. On the **Manage** menu, select **Refresh settings**. Select **Live refresh (recommended)**, then select **Settings**. Change the **Refresh rate limit** to 10 seconds, then select **Apply**.
 1. Change the mode from **Editing** to **Viewing**. Save your changes when prompted.
 
     Now you have a live visualization of your real-time stock data.
@@ -172,15 +173,16 @@ Now that you have a table that is being populated by stream of data, you can use
 
 Real-Time Intelligence in Microsoft Fabric includes a technology named *Activator*, which can trigger actions based on real-time events. Let's use it to alert you when the average stock price increases by a specific amount.
 
-1. In the dashboard window containing your stock price visualization, in the toolbar, select **Set alert**.
-1. In the **Set alert** pane, create an alert with the following settings:
+1. In the dashboard, hover over your stock price visualization and select the ellipsis (**...**) menu.
+1. Select **Add alert** and configure the following settings:
+    - **Rule name**: A unique name of your choice
     - **Run query every**: 5 minutes
-    - **Check**: On each event grouped by
+    - **Check**: On each event when
     - **Grouping field**: symbol
     - **When**: avgPrice
-    - **Condition**: Increases by
+    - **Condition**: Increases by (under **Numeric change**)
     - **Value**: 100
-    - **Action**: Send me an email
+    - **Action**: Email
     - **Save location**:
         - **Workspace**: *Your workspace*
         - **Item**: Create a new item
@@ -197,7 +199,7 @@ Real-Time Intelligence in Microsoft Fabric includes a technology named *Activato
 
 ## Clean up resources
 
-In this exercise, you have create an eventhouse, ingested real-time data using an eventstream, queried the ingested data in a KQL database table, created a real-time dashboard to visualize the real-time data, and configured an alert using Activator.
+In this exercise, you have created an eventhouse, ingested real-time data using an eventstream, queried the ingested data in a KQL database table, created a real-time dashboard to visualize the real-time data, and configured an alert using Activator.
 
 If you've finished exploring Real-Time Intelligence in Fabric, you can delete the workspace you created for this exercise.
 
